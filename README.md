@@ -29,6 +29,10 @@ The `.ecore` XML file remains the single source of truth. The diagram is a live 
 - **Theme-aware, high-contrast rendering**: explicit contrasting palettes keyed to VS Code's `vscode-dark` / `vscode-light` / `vscode-high-contrast` modes (all SVG text/edges/labels/markers have solid, high-contrast fills + `prefers-color-scheme` fallback); nothing renders dark-on-dark.
 - **Robust**: malformed XML or a non-`EPackage` root shows a clear error instead of breaking; raw XML editing stays available; no runtime network access.
 
+## Wiki
+
+**[Compiling & Installing (with animated GIFs)](wiki/Compiling-and-Installing.md)** · [Wiki home](wiki/Home.md) · regenerate GIFs with `npm run wiki:gifs`.
+
 ## Getting started (development)
 
 Requires Node.js 18+ and VS Code 1.85+.
@@ -87,5 +91,6 @@ examples/library.ecore      sample model
 ## License
 
 MIT (see [LICENSE](LICENSE)).
+
 
 

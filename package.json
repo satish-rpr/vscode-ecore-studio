@@ -102,16 +102,20 @@
     "test": "node out/test/runTests.js",
     "test:webview": "node test/webview-render.cjs",
     "test:all": "npm test && npm run test:webview",
-    "test:extension": "npm run compile && node out/test/runExtensionTests.js"
+    "test:extension": "npm run compile && node out/test/runExtensionTests.js",
+    "wiki:gifs": "node scripts/make-wiki-gifs.cjs"
   },
   "dependencies": {
     "@xmldom/xmldom": "^0.9.8"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "@types/node": "^20.14.0",
     "@types/vscode": "^1.85.0",
     "@vscode/test-electron": "^3.1.0",
     "jsdom": "^29.1.1",
+    "omggif": "^1.0.10",
     "typescript": "^5.5.0"
   }
 }
+
