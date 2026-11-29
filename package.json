@@ -1,0 +1,117 @@
+{
+  "name": "vscode-ecore-studio",
+  "displayName": "Ecore Studio",
+  "description": "WYSIWYG VS Code plugin to view and edit Eclipse EMF .ecore files diagrammatically, similar to Eclipse Ecore Tools.",
+  "version": "0.1.0",
+  "publisher": "ecore-studio",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/satish-rpr/vscode-ecore-studio.git"
+  },
+  "keywords": [
+    "ecore",
+    "emf",
+    "ecoretools",
+    "uml",
+    "diagram",
+    "modeling"
+  ],
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "activationEvents": [
+    "onCustomEditor:ecoreStudio.editor",
+    "onView:ecoreStudio.modelTree",
+    "onView:ecoreStudio.details"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "ecoreStudio.editor",
+        "displayName": "Ecore Diagram",
+        "selector": [
+          {
+            "filenamePattern": "*.ecore"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "ecoreStudio.openAsDiagram",
+        "title": "Open Ecore as Diagram",
+        "category": "Ecore Studio"
+      },
+      {
+        "command": "ecoreStudio.openAsText",
+        "title": "Open Ecore as Text",
+        "category": "Ecore Studio"
+      },
+      {
+        "command": "ecoreStudio.show",
+        "title": "Show Ecore Tree + Details",
+        "category": "Ecore Studio"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "ecoreStudio",
+          "title": "Ecore Studio",
+          "icon": "media/ecore-studio.svg"
+        }
+      ],
+      "panel": [
+        {
+          "id": "ecoreStudioPanel",
+          "title": "Ecore Details",
+          "icon": "media/ecore-studio.svg"
+        }
+      ]
+    },
+    "views": {
+      "ecoreStudio": [
+        {
+          "id": "ecoreStudio.modelTree",
+          "name": "Ecore Model",
+          "type": "tree"
+        }
+      ],
+      "ecoreStudioPanel": [
+        {
+          "id": "ecoreStudio.details",
+          "name": "Ecore Details",
+          "type": "webview"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "npx @vscode/vsce package",
+    "pretest": "npm run compile",
+    "test": "node out/test/runTests.js",
+    "test:webview": "node test/webview-render.cjs",
+    "test:all": "npm test && npm run test:webview",
+    "test:extension": "npm run compile && node out/test/runExtensionTests.js"
+  },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.9.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^3.1.0",
+    "jsdom": "^29.1.1",
+    "typescript": "^5.5.0"
+  }
+}

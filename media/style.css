@@ -1,0 +1,211 @@
+/* Ecore Studio webview styles.
+   Contrast-first: explicit high-contrast palettes keyed to VS Code body classes
+   (vscode-dark / vscode-light / vscode-high-contrast) + prefers-color-scheme fallback.
+   TEXT is always --fg; kind color is used ONLY for borders/accents, never for text. */
+
+/* ---------- palette ---------- */
+body {
+  /* light theme (default) */
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --panel-bg: #f3f3f3;
+  --node-bg: #f7f7f7;
+  --node-header: #eaeaea;
+  --border: #b8b8b8;
+  --accent: #005fb8;
+  --edge: #3b3b3b;
+  --edge-label: #1a1a1a;
+  --button-bg: #005fb8;
+  --button-fg: #ffffff;
+  --input-bg: #ffffff;
+  --input-fg: #1a1a1a;
+  --input-border: #a0a0a0;
+  --error: #c01c28;
+  /* per-kind accent (border/header only, NOT text) */
+  --class-color: #6f42c1;
+  --enum-color: #2e7d32;
+  --datatype-color: #a05a00;
+  --font: var(--vscode-font-family, sans-serif);
+  --mono: var(--vscode-editor-font-family, monospace);
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 13px;
+  overflow: hidden;
+}
+
+body.vscode-dark {
+  --bg: #1e1e1e;
+  --fg: #e6e6e6;
+  --panel-bg: #252526;
+  --node-bg: #252526;
+  --node-header: #2d2d2d;
+  --border: #5a5a5a;
+  --accent: #569cd6;
+  --edge: #c0c0c0;
+  --edge-label: #e6e6e6;
+  --button-bg: #0e639c;
+  --button-fg: #ffffff;
+  --input-bg: #3c3c3c;
+  --input-fg: #ffffff;
+  --input-border: #5a5a5a;
+  --error: #f48771;
+  /* One-Dark-style: purple / teal / yellow; readable + mutually distinct */
+  --class-color: #c586c0;
+  --enum-color: #4ec9b0;
+  --datatype-color: #dcdcaa;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+body.vscode-high-contrast {
+  --bg: #000000;
+  --fg: #ffffff;
+  --panel-bg: #000000;
+  --node-bg: #000000;
+  --node-header: #000000;
+  --border: #ffffff;
+  --accent: #f38518;
+  --edge: #ffffff;
+  --edge-label: #ffffff;
+  --button-bg: #000000;
+  --button-fg: #ffffff;
+  --input-bg: #000000;
+  --input-fg: #ffffff;
+  --input-border: #ffffff;
+  --error: #ff5c5c;
+  --class-color: #f38518;
+  --enum-color: #3794ff;
+  --datatype-color: #cca700;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+@media (prefers-color-scheme: dark) {
+  body:not(.vscode-light):not(.vscode-high-contrast) {
+    --bg: #1e1e1e; --fg: #e6e6e6; --panel-bg: #252526; --node-bg: #252526; --node-header: #2d2d2d;
+    --border: #5a5a5a; --accent: #569cd6; --edge: #c0c0c0; --edge-label: #e6e6e6;
+    --class-color: #c586c0; --enum-color: #4ec9b0; --datatype-color: #dcdcaa;
+    --input-bg: #3c3c3c; --input-fg: #ffffff; --input-border: #5a5a5a; --error: #f48771;
+  }
+}
+
+* { box-sizing: border-box; }
+
+/* bottom-panel details */
+body.panel-body { padding: 8px; height: 100%; overflow: hidden; }
+html { height: 100%; }
+
+/* ---------- layout ---------- */
+#app { display: flex; flex-direction: column; height: 100vh; width: 100vw; }
+
+#toolbar {
+  display: flex; align-items: center; gap: 12px; padding: 6px 10px;
+  border-bottom: 1px solid var(--border); background: var(--panel-bg); flex: 0 0 auto; flex-wrap: wrap;
+}
+.tb-group { display: flex; align-items: center; gap: 4px; }
+.status { margin-left: auto; opacity: 0.78; font-size: 12px; }
+
+button { background: var(--button-bg); color: var(--button-fg); border: none; border-radius: 3px; padding: 4px 10px; cursor: pointer; font-size: 12px; }
+button:hover { filter: brightness(1.15); }
+button.secondary { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+button.danger { background: transparent; color: var(--error); border: 1px solid var(--border); }
+button.small { padding: 2px 7px; font-size: 11px; }
+button:disabled { opacity: 0.5; cursor: default; }
+
+#main { display: flex; flex: 1 1 auto; min-height: 0; }
+
+#canvas { flex: 1 1 auto; min-width: 0; background: var(--bg); color: var(--fg); cursor: default; touch-action: none; }
+#canvas.panning { cursor: grabbing; }
+svg { color: var(--fg); }
+svg text { fill: var(--fg); }
+
+/* ---------- diagram nodes ---------- */
+.node { cursor: move; }
+.node .node-body { fill: var(--node-bg); stroke: var(--accent); stroke-width: 1.4; }
+.node.selected .node-body { stroke: var(--accent); stroke-width: 2.5; }
+
+/* per-kind contrasting color: BORDER + header accent, NOT text */
+.node-kind-EClass .node-body { stroke: var(--class-color); }
+.node-kind-EEnum .node-body { stroke: var(--enum-color); }
+.node-kind-EDataType .node-body { stroke: var(--datatype-color); }
+.node.selected.node-kind-EClass .node-body { stroke: var(--class-color); stroke-width: 2.6; }
+.node.selected.node-kind-EEnum .node-body { stroke: var(--enum-color); stroke-width: 2.6; }
+.node.selected.node-kind-EDataType .node-body { stroke: var(--datatype-color); stroke-width: 2.6; }
+.node-kind-EClass .header { fill: color-mix(in srgb, var(--class-color) 14%, var(--node-header)); }
+.node-kind-EEnum .header { fill: color-mix(in srgb, var(--enum-color) 14%, var(--node-header)); }
+.node-kind-EDataType .header { fill: color-mix(in srgb, var(--datatype-color) 14%, var(--node-header)); }
+/* a small kind marker chip in the corner */
+.node .kind-mark { stroke: none; }
+
+.node .header { fill: var(--node-header); }
+.node .sep { stroke: var(--border); stroke-width: 1; }
+.node .title { fill: var(--fg); font-size: 13px; font-weight: 600; font-family: var(--font); }
+.node .keyword { fill: var(--fg); font-size: 10px; font-style: italic; font-family: var(--font); opacity: 0.85; }
+.node .member { fill: var(--fg); font-size: 12px; font-family: var(--mono); }
+.node .abstract-title { font-style: italic; }
+.node .kind-icon { fill: var(--accent); font-size: 11px; }
+
+/* ---------- edges ---------- */
+.edge { stroke: var(--edge); stroke-width: 1.3; fill: none; }
+.edge.inherit { stroke: var(--fg); }
+.edge .edge-label { fill: var(--edge-label); font-size: 11px; font-family: var(--font); stroke: none; }
+.edge-label-bg { fill: var(--bg); stroke: none; }
+.marker-open { fill: var(--bg); stroke: var(--edge); stroke-width: 1.2; }
+.marker-triangle { fill: var(--bg); stroke: var(--fg); stroke-width: 1.2; }
+.marker-diamond { fill: var(--edge); stroke: var(--edge); }
+
+.rename-input {
+  position: absolute; z-index: 10; min-width: 60px;
+  background: var(--input-bg); color: var(--input-fg); border: 1px solid var(--accent);
+  border-radius: 3px; padding: 2px 4px; font-family: var(--mono); font-size: 12px; outline: none;
+}
+
+/* ---------- side panel / details ---------- */
+#panel {
+  width: 320px; flex: 0 0 320px; border-left: 1px solid var(--border);
+  background: var(--panel-bg); overflow-y: auto; padding: 10px; min-height: 0;
+}
+.panel-empty { opacity: 0.75; font-style: italic; padding: 8px; }
+#panel h2 { font-size: 14px; margin: 4px 0 10px; display: flex; align-items: center; gap: 6px; }
+#panel h3, #details-root h3 {
+  font-size: 12px; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.85;
+  border-top: 1px solid var(--border); padding-top: 10px;
+}
+#panel label, #details-root label { display: block; font-size: 11px; opacity: 0.85; margin: 8px 0 2px; }
+#panel input[type="text"], #panel input[type="number"], #panel select, #panel textarea,
+#details-root input[type="text"], #details-root input[type="number"], #details-root select, #details-root textarea {
+  width: 100%; background: var(--input-bg); color: var(--input-fg); border: 1px solid var(--input-border);
+  border-radius: 3px; padding: 4px 6px; font-family: var(--mono); font-size: 12px; outline: none;
+}
+#panel input:focus, #panel select:focus, #details-root input:focus, #details-root select:focus { border-color: var(--accent); }
+.row { display: flex; gap: 6px; align-items: center; }
+.row > * { flex: 1; }
+.row label { margin: 0; }
+.check-row { display: flex; align-items: center; gap: 6px; margin: 6px 0; }
+.check-row label { margin: 0; opacity: 1; }
+.card-row { display: flex; gap: 6px; }
+.card-row input { width: 50%; }
+
+.feature { border: 1px solid var(--border); border-radius: 4px; padding: 6px; margin: 6px 0; }
+.feature .feature-head { display: flex; align-items: center; gap: 4px; }
+.feature .feature-head input { flex: 1; }
+.tag { font-size: 10px; padding: 1px 5px; border-radius: 3px; background: var(--border); color: var(--fg); opacity: 0.95; }
+.tag.attr { background: #2f5a2f; color: #ffffff; }
+.tag.ref { background: #34466a; color: #ffffff; }
+.tag.kind-EClass { background: var(--class-color); color: #ffffff; }
+.tag.kind-EEnum { background: var(--enum-color); color: #ffffff; }
+.tag.kind-EDataType { background: var(--datatype-color); color: #ffffff; }
+.kv { font-size: 11px; opacity: 0.8; margin: 2px 0; }
+.muted { opacity: 0.72; }
+.err { color: var(--error); padding: 8px; white-space: pre-wrap; }
+.add-row { display: flex; gap: 4px; margin: 6px 0; }
+.add-row input { flex: 1; }
+
+#details-root { font-family: var(--font); color: var(--fg); overflow: auto; height: 100%; box-sizing: border-box; }
+
+
